@@ -1,0 +1,5 @@
+{
+    "model": "sonnet-5.0",
+    "maxStepTokens": 4000,
+    "autoAnalyticsEnabled": false
+}
