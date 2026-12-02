@@ -36,3 +36,62 @@ model Producto {
   proveedorId Int
   proveedor   Proveedor @relation(fields: [proveedorId], references: [id])
 }
+
+// Enum de dominio: roles de acceso de InvenTrack.
+enum Rol {
+  ADMINISTRADOR
+  ALMACENERO
+  VENDEDOR
+}
+
+// Los modelos siguientes (User, Account, Session, VerificationToken) son requeridos
+// textualmente por el adaptador de Prisma de Auth.js, que accede a ellos como
+// prisma.user / prisma.account / prisma.session / prisma.verificationToken.
+// No se traducen sus nombres de modelo ni de los campos que el adapter usa
+// internamente; los campos propios del dominio (rol, contrasenaHash) sí van en español.
+model User {
+  id             String    @id @default(cuid())
+  name           String?
+  email          String?   @unique
+  emailVerified  DateTime?
+  image          String?
+  contrasenaHash String?
+  rol            Rol       @default(VENDEDOR)
+  accounts       Account[]
+  sessions       Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
