@@ -9,14 +9,14 @@ type EnlaceDeNavegacion = {
   href: string;
   etiqueta: string;
   Icono: typeof Boxes;
-  rolesPermitidos?: Rol[];
+  ocultoParaRoles?: Rol[];
 };
 
 const ENLACES: EnlaceDeNavegacion[] = [
   { href: "/inventario", etiqueta: "Inventario", Icono: Boxes },
-  { href: "/proveedores", etiqueta: "Proveedores", Icono: Truck, rolesPermitidos: ["ADMINISTRADOR"] },
-  { href: "/reportes", etiqueta: "Reportes", Icono: BarChart3, rolesPermitidos: ["ADMINISTRADOR"] },
-  { href: "/configuracion", etiqueta: "Configuración", Icono: Settings, rolesPermitidos: ["ADMINISTRADOR"] },
+  { href: "/proveedores", etiqueta: "Proveedores", Icono: Truck },
+  { href: "/reportes", etiqueta: "Reportes", Icono: BarChart3, ocultoParaRoles: ["VENDEDOR"] },
+  { href: "/configuracion", etiqueta: "Configuración", Icono: Settings, ocultoParaRoles: ["VENDEDOR"] },
 ];
 
 export default async function NavegacionLateral() {
@@ -28,19 +28,24 @@ export default async function NavegacionLateral() {
   const rol = sesion?.user?.rol;
 
   const enlacesVisibles = ENLACES.filter(
-    (enlace) => !enlace.rolesPermitidos || (rol && enlace.rolesPermitidos.includes(rol)),
+    (enlace) => !enlace.ocultoParaRoles || !rol || !enlace.ocultoParaRoles.includes(rol),
   );
 
   return (
-    <aside className="flex h-screen w-64 flex-col justify-between border-r border-gray-200 bg-white p-4">
+    <aside
+      className="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col justify-between
+        border-r border-slate-800 bg-slate-900 p-4 transition-transform duration-200 ease-in-out
+        peer-checked:translate-x-0 md:translate-x-0"
+    >
       <div>
-        <h2 className="mb-6 px-1 text-lg font-semibold text-gray-900">InvenTrack</h2>
+        <h2 className="mb-6 px-1 text-lg font-semibold text-emerald-500">InvenTrack</h2>
         <nav className="space-y-1">
           {enlacesVisibles.map(({ href, etiqueta, Icono }) => (
             <Link
               key={href}
               href={href}
-              className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300
+                transition-all hover:bg-slate-800 hover:text-white"
             >
               <Icono className="h-5 w-5" />
               {etiqueta}
@@ -49,21 +54,22 @@ export default async function NavegacionLateral() {
         </nav>
       </div>
 
-      <div className="space-y-3 border-t border-gray-200 pt-4">
+      <div className="space-y-3 border-t border-slate-800 pt-4">
         <div className="flex items-center gap-3 px-1">
-          <UserCircle className="h-8 w-8 flex-shrink-0 text-gray-400" />
+          <UserCircle className="h-8 w-8 flex-shrink-0 text-slate-500" />
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-gray-900">
+            <p className="truncate text-sm font-medium text-slate-100">
               {sesion?.user?.name ?? sesion?.user?.email}
             </p>
-            <p className="text-xs text-gray-500">{rol}</p>
+            <p className="text-xs text-slate-400">{rol}</p>
           </div>
         </div>
 
         <form action={cerrarSesion}>
           <button
             type="submit"
-            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-rose-500
+              transition-all hover:bg-rose-500/10"
           >
             <LogOut className="h-5 w-5" />
             Cerrar sesión

@@ -15,19 +15,19 @@ export default async function PaginaInicioSesion({ searchParams }: PropiedadesPa
   const hayError = parametros.error === "credenciales-invalidas";
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-sm rounded-lg bg-white p-8 shadow-sm">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-4">
+      <div className="w-full max-w-sm rounded-lg border border-slate-800 bg-slate-900 p-8 shadow-sm">
         <div className="mb-6 flex flex-col items-center gap-2">
-          <LogIn className="h-8 w-8 text-blue-600" />
-          <h1 className="text-xl font-semibold text-gray-900">InvenTrack</h1>
-          <p className="text-sm text-gray-500">Inicia sesión para continuar</p>
+          <LogIn className="h-8 w-8 text-emerald-500" />
+          <h1 className="text-xl font-semibold text-slate-100">InvenTrack</h1>
+          <p className="text-sm text-slate-400">Inicia sesión para continuar</p>
         </div>
 
         <form action={iniciarSesionConCredenciales} className="space-y-4">
           <input type="hidden" name="callbackUrl" value={parametros.callbackUrl ?? ""} />
 
           <div>
-            <label htmlFor="correo" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="correo" className="block text-sm font-medium text-slate-300">
               Correo electrónico
             </label>
             <input
@@ -36,12 +36,12 @@ export default async function PaginaInicioSesion({ searchParams }: PropiedadesPa
               type="email"
               required
               autoComplete="email"
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             />
           </div>
 
           <div>
-            <label htmlFor="contrasena" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="contrasena" className="block text-sm font-medium text-slate-300">
               Contraseña
             </label>
             <input
@@ -50,15 +50,15 @@ export default async function PaginaInicioSesion({ searchParams }: PropiedadesPa
               type="password"
               required
               autoComplete="current-password"
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             />
           </div>
 
-          {hayError && <p className="text-sm text-red-600">Correo o contraseña incorrectos.</p>}
+          {hayError && <p className="text-sm text-rose-500">Correo o contraseña incorrectos.</p>}
 
           <button
             type="submit"
-            className="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+            className="w-full rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-emerald-400"
           >
             Iniciar sesión
           </button>

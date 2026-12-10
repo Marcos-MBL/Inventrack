@@ -6,7 +6,9 @@ import { auth } from "@/lib/autenticacion";
 // la configuración completa de Auth.js (con el adapter de Prisma) sin problema.
 
 const RUTAS_PROTEGIDAS = ["/inventario", "/configuracion", "/proveedores", "/reportes"];
-const RUTAS_SOLO_ADMINISTRADOR = ["/configuracion", "/proveedores", "/reportes"];
+// Administrador y Almacenero tienen acceso total; Vendedor es de solo lectura
+// de productos/ventas y no debe entrar a Reportes ni Configuración.
+const RUTAS_RESTRINGIDAS_PARA_VENDEDOR = ["/configuracion", "/reportes"];
 
 export const proxy = auth((peticion) => {
   const { nextUrl } = peticion;
@@ -14,7 +16,9 @@ export const proxy = auth((peticion) => {
   const rolUsuario = peticion.auth?.user?.rol;
 
   const esRutaProtegida = RUTAS_PROTEGIDAS.some((ruta) => nextUrl.pathname.startsWith(ruta));
-  const esRutaSoloAdministrador = RUTAS_SOLO_ADMINISTRADOR.some((ruta) => nextUrl.pathname.startsWith(ruta));
+  const esRutaRestringidaParaVendedor = RUTAS_RESTRINGIDAS_PARA_VENDEDOR.some((ruta) =>
+    nextUrl.pathname.startsWith(ruta),
+  );
 
   if (!estaAutenticado && esRutaProtegida) {
     const urlLogin = new URL("/login", nextUrl);
@@ -22,7 +26,7 @@ export const proxy = auth((peticion) => {
     return NextResponse.redirect(urlLogin);
   }
 
-  if (esRutaSoloAdministrador && rolUsuario !== "ADMINISTRADOR") {
+  if (esRutaRestringidaParaVendedor && rolUsuario === "VENDEDOR") {
     return NextResponse.redirect(new URL("/", nextUrl));
   }
 
