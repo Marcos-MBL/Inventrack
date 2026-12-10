@@ -1,0 +1,17 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e80]:
+    - generic [ref=f1e81]:
+      - generic [ref=f1e82]:
+        - heading "InvenTrack" [level=1] [ref=f1e86]
+        - paragraph [ref=f1e87]: Inicia sesión para continuar
+      - generic [ref=f1e88]:
+        - generic [ref=f1e89]:
+          - generic [ref=f1e90]: Correo electrónico
+          - textbox "Correo electrónico" [ref=f1e91]
+        - generic [ref=f1e92]:
+          - generic [ref=f1e93]: Contraseña
+          - textbox "Contraseña" [ref=f1e94]
+        - button "Iniciar sesión" [ref=f1e95]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e75] [cursor=pointer]
+  - alert [ref=f1e79]: InvenTrack
