@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Pencil } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -7,6 +9,8 @@ import {
   TableRow,
 } from "@/componentes/ui/table";
 import { Badge } from "@/componentes/ui/badge";
+import { Button } from "@/componentes/ui/button";
+import BotonEliminarProducto from "@/componentes/productos/BotonEliminarProducto";
 
 const formatoMoneda = new Intl.NumberFormat("es-PE", {
   style: "currency",
@@ -25,9 +29,12 @@ type FilaProducto = {
 
 type PropiedadesTablaProductos = {
   productos: FilaProducto[];
+  puedeGestionar: boolean;
 };
 
-export default function TablaProductos({ productos }: PropiedadesTablaProductos) {
+export default function TablaProductos({ productos, puedeGestionar }: PropiedadesTablaProductos) {
+  const totalColumnas = puedeGestionar ? 6 : 5;
+
   return (
     <Table>
       <TableHeader>
@@ -37,12 +44,13 @@ export default function TablaProductos({ productos }: PropiedadesTablaProductos)
           <TableHead>Proveedor</TableHead>
           <TableHead>Precio</TableHead>
           <TableHead>Stock actual</TableHead>
+          {puedeGestionar && <TableHead className="text-right">Acciones</TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>
         {productos.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={5} className="text-center text-muted-foreground">
+            <TableCell colSpan={totalColumnas} className="text-center text-muted-foreground">
               No hay productos registrados.
             </TableCell>
           </TableRow>
@@ -61,6 +69,16 @@ export default function TablaProductos({ productos }: PropiedadesTablaProductos)
                     {producto.stockActual} {stockSuficiente ? "en stock" : "stock bajo"}
                   </Badge>
                 </TableCell>
+                {puedeGestionar && (
+                  <TableCell className="flex justify-end gap-1">
+                    <Button asChild variant="ghost" size="icon-sm" aria-label="Editar producto">
+                      <Link href={`/inventario/productos/editar/${producto.id}`}>
+                        <Pencil />
+                      </Link>
+                    </Button>
+                    <BotonEliminarProducto id={producto.id} nombre={producto.nombre} />
+                  </TableCell>
+                )}
               </TableRow>
             );
           })
