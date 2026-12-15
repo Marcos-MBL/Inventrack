@@ -75,6 +75,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       session.user.rol = token.rol;
+      // token.sub es el id del usuario (lo fija Auth.js internamente); se
+      // necesita en la sesión para registrar usuarioId en los Movimientos.
+      if (token.sub) {
+        session.user.id = token.sub;
+      }
       return session;
     },
   },

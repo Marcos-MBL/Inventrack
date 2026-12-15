@@ -5,7 +5,7 @@ import { auth } from "@/lib/autenticacion";
 // Se ejecuta por defecto en runtime Node.js, por lo que puede importar
 // la configuración completa de Auth.js (con el adapter de Prisma) sin problema.
 
-const RUTAS_PROTEGIDAS = ["/inventario", "/configuracion", "/proveedores", "/reportes"];
+const RUTAS_PROTEGIDAS = ["/inventario", "/configuracion", "/proveedores", "/reportes", "/movimientos"];
 // Administrador y Almacenero tienen acceso total; Vendedor es de solo lectura
 // de productos/ventas y no debe entrar a Reportes ni Configuración.
 const RUTAS_RESTRINGIDAS_PARA_VENDEDOR = ["/configuracion", "/reportes"];
@@ -34,5 +34,11 @@ export const proxy = auth((peticion) => {
 });
 
 export const config = {
-  matcher: ["/inventario/:path*", "/configuracion/:path*", "/proveedores/:path*", "/reportes/:path*"],
+  matcher: [
+    "/inventario/:path*",
+    "/configuracion/:path*",
+    "/proveedores/:path*",
+    "/reportes/:path*",
+    "/movimientos/:path*",
+  ],
 };

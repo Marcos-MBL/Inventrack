@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/componentes/ui/badge";
 import { Button } from "@/componentes/ui/button";
 import BotonEliminarProducto from "@/componentes/productos/BotonEliminarProducto";
+import AjusteStock from "@/componentes/productos/AjusteStock";
 
 const formatoMoneda = new Intl.NumberFormat("es-PE", {
   style: "currency",
@@ -65,9 +66,14 @@ export default function TablaProductos({ productos, puedeGestionar }: Propiedade
                 <TableCell>{producto.proveedor.nombreContacto}</TableCell>
                 <TableCell>{formatoMoneda.format(producto.precio)}</TableCell>
                 <TableCell>
-                  <Badge variant={stockSuficiente ? "exito" : "peligro"}>
-                    {producto.stockActual} {stockSuficiente ? "en stock" : "stock bajo"}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <Badge variant={stockSuficiente ? "exito" : "peligro"}>
+                      {producto.stockActual} {stockSuficiente ? "en stock" : "stock bajo"}
+                    </Badge>
+                    {puedeGestionar && (
+                      <AjusteStock productoId={producto.id} nombre={producto.nombre} />
+                    )}
+                  </div>
                 </TableCell>
                 {puedeGestionar && (
                   <TableCell className="flex justify-end gap-1">

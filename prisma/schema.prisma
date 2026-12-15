@@ -35,6 +35,27 @@ model Producto {
 
   proveedorId Int
   proveedor   Proveedor @relation(fields: [proveedorId], references: [id])
+
+  movimientos Movimiento[]
+}
+
+enum TipoMovimiento {
+  ENTRADA
+  SALIDA
+}
+
+model Movimiento {
+  id       Int            @id @default(autoincrement())
+  cantidad Int
+  tipo     TipoMovimiento
+  motivo   String
+  creadoEn DateTime       @default(now())
+
+  usuarioId String
+  usuario   User   @relation(fields: [usuarioId], references: [id])
+
+  productoId Int
+  producto   Producto @relation(fields: [productoId], references: [id])
 }
 
 // Enum de dominio: roles de acceso de InvenTrack.
@@ -50,15 +71,16 @@ enum Rol {
 // No se traducen sus nombres de modelo ni de los campos que el adapter usa
 // internamente; los campos propios del dominio (rol, contrasenaHash) sí van en español.
 model User {
-  id             String    @id @default(cuid())
+  id             String       @id @default(cuid())
   name           String?
-  email          String?   @unique
+  email          String?      @unique
   emailVerified  DateTime?
   image          String?
   contrasenaHash String?
-  rol            Rol       @default(VENDEDOR)
+  rol            Rol          @default(VENDEDOR)
   accounts       Account[]
   sessions       Session[]
+  movimientos    Movimiento[]
 }
 
 model Account {
