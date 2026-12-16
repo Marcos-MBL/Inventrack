@@ -28,7 +28,7 @@ export default function GraficoAlertas({ datos }: PropiedadesGraficoAlertas) {
           cursor={{ fill: "#1e293b", fillOpacity: 0.4 }}
           contentStyle={{ backgroundColor: "#0f172a", border: "1px solid #1e293b", borderRadius: "0.5rem" }}
           labelStyle={{ color: "#f8fafc" }}
-          formatter={(valor: number) => [`${valor} unidades`, "Stock actual"]}
+          formatter={(valor) => [`${valor} unidades`, "Stock actual"]}
         />
         <Bar dataKey="value" name="Stock actual" fill="#f43f5e" radius={[0, 4, 4, 0]} barSize={22} />
       </BarChart>

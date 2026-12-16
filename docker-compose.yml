@@ -1,0 +1,73 @@
+name: inventrack
+
+services:
+  basedatos:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-inventrack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en el archivo .env}
+      POSTGRES_DB: ${POSTGRES_DB:-inventrack}
+    volumes:
+      # Desde PostgreSQL 18 el volumen se monta en /var/lib/postgresql
+      - datos_postgres:/var/lib/postgresql
+    networks:
+      - red_datos
+    healthcheck:
+      # -h 127.0.0.1 evita dar por lista la base durante la inicialización
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migraciones:
+    build:
+      context: .
+      target: migrador
+    restart: "no"
+    environment:
+      DATABASE_URL: &url_base_datos postgresql://${POSTGRES_USER:-inventrack}:${POSTGRES_PASSWORD}@basedatos:5432/${POSTGRES_DB:-inventrack}
+    networks:
+      - red_datos
+    depends_on:
+      basedatos:
+        condition: service_healthy
+
+  aplicacion:
+    build:
+      context: .
+      target: ejecutor
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: *url_base_datos
+      AUTH_SECRET: ${AUTH_SECRET:?Define AUTH_SECRET en el archivo .env}
+      # Obligatorio para Auth.js fuera de Vercel
+      AUTH_TRUST_HOST: "true"
+      # URL con la que se abre la aplicación en el navegador (obligatoria: vacía
+      # provoca errores 500 en el inicio de sesión).
+      AUTH_URL: ${AUTH_URL:?Define AUTH_URL en el archivo .env}
+    ports:
+      # Por defecto solo accesible desde el propio servidor (detrás de un proxy HTTPS)
+      - "${DIRECCION_APP:-127.0.0.1}:${PUERTO_APP:-3000}:3000"
+    networks:
+      - red_datos
+      - red_publica
+    depends_on:
+      migraciones:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  # Red interna sin salida a Internet: la base de datos no queda expuesta
+  red_datos:
+    internal: true
+  red_publica:
+
+volumes:
+  datos_postgres:

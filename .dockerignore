@@ -1,0 +1,22 @@
+# Dependencias y artefactos de compilación (se regeneran dentro de la imagen)
+node_modules
+.next
+lib/generated
+*.tsbuildinfo
+next-env.d.ts
+
+# Secretos: nunca deben entrar en la imagen
+.env*
+*.pem
+
+# Archivos que no hacen falta para ejecutar
+.git
+.claude
+.playwright-mcp
+.DS_Store
+tests
+scripts
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
