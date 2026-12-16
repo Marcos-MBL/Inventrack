@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/componentes/ui/button";
 import TablaProductos from "@/componentes/productos/TablaProductos";
 import BarraBusqueda from "@/componentes/productos/BarraBusqueda";
+import BotonExportar from "@/componentes/productos/BotonExportar";
 
 // auth() y la consulta a Prisma son dinámicas en cada request; con Cache
 // Components eso bloquea el prerenderizado. Se permite explícitamente en
@@ -36,6 +37,7 @@ export default async function PaginaProductos({ searchParams }: PropiedadesPagin
   const filas = productos.map((producto) => ({
     id: producto.id,
     nombre: producto.nombre,
+    descripcion: producto.descripcion,
     precio: Number(producto.precio),
     stockActual: producto.stockActual,
     stockMinimo: producto.stockMinimo,
@@ -60,7 +62,10 @@ export default async function PaginaProductos({ searchParams }: PropiedadesPagin
         )}
       </div>
 
-      <BarraBusqueda />
+      <div className="flex items-center justify-between gap-3">
+        <BarraBusqueda />
+        <BotonExportar productos={filas} />
+      </div>
 
       <TablaProductos productos={filas} puedeGestionar={esGestorDeInventario} textoBuscado={textoBuscado} />
     </div>
