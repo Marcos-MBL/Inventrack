@@ -1,0 +1,76 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - complementary [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - heading "InvenTrack" [level=2] [ref=f1e5]
+        - navigation [ref=f1e6]:
+          - link "Inventario" [ref=f1e7] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=f1e18] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=f1e23] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=f1e29] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=f1e33] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=f1e36] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=f1e40]:
+        - generic [ref=f1e46]:
+          - paragraph [ref=f1e47]: Almacenero de Prueba
+          - paragraph [ref=f1e48]: ALMACENERO
+        - button "Cerrar sesión" [ref=f1e50]
+    - generic [ref=f1e54]:
+      - banner [ref=f1e55]
+      - main [ref=f1e56]:
+        - generic [ref=f1e57]:
+          - generic [ref=f1e58]:
+            - generic [ref=f1e59]:
+              - heading "Productos" [level=1] [ref=f1e60]
+              - paragraph [ref=f1e61]: Catálogo de productos del inventario.
+            - link "Nuevo producto" [ref=f1e62] [cursor=pointer]:
+              - /url: /inventario/productos/nuevo
+          - table [ref=f1e64]:
+            - rowgroup [ref=f1e65]:
+              - row [ref=f1e66]:
+                - columnheader "Producto" [ref=f1e67]
+                - columnheader "Categoría" [ref=f1e68]
+                - columnheader "Proveedor" [ref=f1e69]
+                - columnheader "Precio" [ref=f1e70]
+                - columnheader "Stock actual" [ref=f1e71]
+                - columnheader "Acciones" [ref=f1e72]
+            - rowgroup [ref=f1e73]:
+              - row [ref=f1e74]:
+                - cell "Laptop ASUS Zenbook 14" [ref=f1e75]
+                - cell "Electrónica" [ref=f1e76]
+                - cell "Juan Pérez" [ref=f1e77]
+                - cell "S/ 3,450.00" [ref=f1e78]
+                - cell "20 en stock Aumentar stock Disminuir stock" [ref=f1e79]:
+                  - generic [ref=f1e80]:
+                    - generic [ref=f1e81]: 20 en stock
+                    - generic [ref=f1e82]:
+                      - button "Aumentar stock" [ref=f1e83]
+                      - button "Disminuir stock" [ref=f1e84]
+                - cell [ref=f1e85]:
+                  - link "Editar producto" [ref=f1e86] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/3
+                  - button "Eliminar producto" [ref=f1e87]
+              - row [ref=f1e88]:
+                - cell "Taladro percutor 650W" [ref=f1e89]
+                - cell "Herramientas" [ref=f1e90]
+                - cell "Contacto de Prueba" [ref=f1e91]
+                - cell "S/ 189.90" [ref=f1e92]
+                - cell "20 en stock Aumentar stock Disminuir stock" [ref=f1e93]:
+                  - generic [ref=f1e94]:
+                    - generic [ref=f1e95]: 20 en stock
+                    - generic [ref=f1e96]:
+                      - button "Aumentar stock" [ref=f1e97]
+                      - button "Disminuir stock" [ref=f1e98]
+                - cell [ref=f1e99]:
+                  - link "Editar producto" [ref=f1e100] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/2
+                  - button "Eliminar producto" [ref=f1e101]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e107] [cursor=pointer]
+  - alert [ref=f1e111]

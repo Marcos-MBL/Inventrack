@@ -1,0 +1,46 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - heading "InvenTrack" [level=2] [ref=e5]
+        - navigation [ref=e6]:
+          - link "Inicio" [ref=e7] [cursor=pointer]:
+            - /url: /
+          - link "Inventario" [ref=e13] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=e24] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=e29] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=e35] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=e39] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=e42] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=e46]:
+        - generic [ref=e52]:
+          - paragraph [ref=e53]: Almacenero de Prueba
+          - paragraph [ref=e54]: ALMACENERO
+        - button "Cerrar sesión" [ref=e56]
+    - generic [ref=e60]:
+      - banner [ref=e61]
+      - main [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - heading "Dashboard de Alertas" [level=1] [ref=e65]
+            - paragraph [ref=e66]: Productos con stock por debajo del mínimo configurado.
+          - generic [ref=e67]:
+            - generic [ref=e72]:
+              - paragraph [ref=e73]: Total de productos en alerta
+              - paragraph [ref=e74]: "7"
+            - generic [ref=e79]:
+              - paragraph [ref=e80]: Más crítico
+              - paragraph [ref=e81]: Destornillador set 32 piezas
+              - paragraph [ref=e82]: 14 unidades bajo el mínimo
+            - generic [ref=e89]:
+              - paragraph [ref=e90]: Déficit total
+              - paragraph [ref=e91]: 55 unidades
+          - heading "Top 5 productos con menor stock" [level=2] [ref=e93]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e100] [cursor=pointer]

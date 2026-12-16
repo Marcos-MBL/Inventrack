@@ -1,0 +1,67 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - complementary [ref=f7e3]:
+      - generic [ref=f7e4]:
+        - heading "InvenTrack" [level=2] [ref=f7e5]
+        - navigation [ref=f7e6]:
+          - link "Dashboard" [ref=f7e7] [cursor=pointer]:
+            - /url: /
+          - link "Inventario" [ref=f7e13] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=f7e24] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=f7e29] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=f7e35] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=f7e39] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=f7e42] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=f7e46]:
+        - generic [ref=f7e52]:
+          - paragraph [ref=f7e53]: Almacenero de Prueba
+          - paragraph [ref=f7e54]: ALMACENERO
+        - button "Cerrar sesión" [ref=f7e56]
+    - generic [ref=f7e60]:
+      - banner [ref=f7e61]
+      - main [ref=f7e62]:
+        - generic [ref=f7e63]:
+          - generic [ref=f7e64]:
+            - heading "Editar producto" [level=1] [ref=f7e65]
+            - paragraph [ref=f7e66]: Modifica los datos del producto.
+          - generic [ref=f7e67]:
+            - generic [ref=f7e68]:
+              - group [ref=f7e69]:
+                - generic [ref=f7e70]: Nombre
+                - textbox "Nombre" [ref=f7e71]:
+                  - /placeholder: "Ej: Taladro percutor 650W"
+                  - text: Laptop ASUS Zenbook 14
+              - group [ref=f7e72]:
+                - generic [ref=f7e73]: Descripción
+                - textbox "Descripción" [ref=f7e74]:
+                  - /placeholder: Descripción opcional del producto
+                  - text: Procesador Ryzen 7, 16GB RAM, 512GB
+              - group [ref=f7e75]:
+                - generic [ref=f7e76]: Categoría
+                - combobox "Categoría" [ref=f7e77]
+                - combobox [aria-hidden] [ref=f7e78]
+              - group [ref=f7e79]:
+                - generic [ref=f7e80]: Proveedor
+                - combobox "Proveedor" [ref=f7e81]
+                - combobox [aria-hidden] [ref=f7e82]
+              - group [ref=f7e83]:
+                - generic [ref=f7e84]: Precio
+                - spinbutton "Precio" [ref=f7e85]: "3450"
+              - group [ref=f7e86]:
+                - generic [ref=f7e87]: Stock actual
+                - spinbutton "Stock actual" [ref=f7e88]: "25"
+              - group [ref=f7e89]:
+                - generic [ref=f7e90]: Stock mínimo
+                - spinbutton "Stock mínimo" [ref=f7e91]: "5"
+            - generic [ref=f7e92]:
+              - button "Cancelar" [ref=f7e93]
+              - button "Guardar cambios" [ref=f7e94]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f7e100] [cursor=pointer]
+  - alert [ref=f7e104]

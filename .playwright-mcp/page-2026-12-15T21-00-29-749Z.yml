@@ -1,0 +1,30 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e28]:
+    - complementary [ref=e29]:
+      - generic [ref=e30]:
+        - heading "InvenTrack" [level=2] [ref=e31]
+        - navigation [ref=e32]:
+          - link "Inventario" [ref=e33] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=e44] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=e49] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=e55] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=e59] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=e62] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=e66]:
+        - generic [ref=e72]:
+          - paragraph [ref=e73]: Almacenero de Prueba
+          - paragraph [ref=e74]: ALMACENERO
+        - button "Cerrar sesión" [ref=e76]
+    - generic [ref=e80]:
+      - banner [ref=e81]
+      - main [ref=e82]:
+        - heading "Panel de Inventario" [level=1] [ref=e84]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e24] [cursor=pointer]
+  - alert [ref=e18]: Panel de Inventario

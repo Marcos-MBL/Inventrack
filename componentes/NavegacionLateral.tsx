@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { ArrowRightLeft, BarChart3, Boxes, LogOut, Settings, Tags, Truck, UserCircle } from "lucide-react";
+import {
+  ArrowRightLeft,
+  BarChart3,
+  Boxes,
+  LayoutDashboard,
+  LogOut,
+  Settings,
+  Tags,
+  Truck,
+  UserCircle,
+} from "lucide-react";
 import { auth } from "@/lib/autenticacion";
 import { cerrarSesion } from "@/servicios/autenticacion";
 import type { Rol } from "@/lib/generated/prisma/enums";
@@ -13,6 +23,7 @@ type EnlaceDeNavegacion = {
 };
 
 const ENLACES: EnlaceDeNavegacion[] = [
+  { href: "/", etiqueta: "Inicio", Icono: LayoutDashboard },
   { href: "/inventario", etiqueta: "Inventario", Icono: Boxes },
   { href: "/categorias", etiqueta: "Categorías", Icono: Tags },
   { href: "/proveedores", etiqueta: "Proveedores", Icono: Truck },

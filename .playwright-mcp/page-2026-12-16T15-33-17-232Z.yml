@@ -1,0 +1,41 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - complementary [ref=f5e3]:
+      - generic [ref=f5e4]:
+        - heading "InvenTrack" [level=2] [ref=f5e5]
+        - navigation [ref=f5e6]:
+          - link "Dashboard" [ref=f5e7] [cursor=pointer]:
+            - /url: /
+          - link "Inventario" [ref=f5e13] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=f5e24] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=f5e29] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=f5e35] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=f5e39] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=f5e42] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=f5e46]:
+        - generic [ref=f5e52]:
+          - paragraph [ref=f5e53]: Almacenero de Prueba
+          - paragraph [ref=f5e54]: ALMACENERO
+        - button "Cerrar sesión" [ref=f5e56]
+    - generic [ref=f5e60]:
+      - banner [ref=f5e61]
+      - main [ref=f5e62]:
+        - generic [ref=f5e63]:
+          - generic [ref=f5e64]:
+            - heading "Dashboard de Alertas" [level=1] [ref=f5e65]
+            - paragraph [ref=f5e66]: Productos con stock por debajo del mínimo configurado.
+          - generic [ref=f5e71]:
+            - paragraph [ref=f5e72]: Total de productos en alerta
+            - paragraph [ref=f5e73]: "0"
+          - generic [ref=f5e74]:
+            - heading "Top 5 productos con menor stock" [level=2] [ref=f5e75]
+            - paragraph [ref=f5e76]: No hay productos por debajo de su stock mínimo.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f5e82] [cursor=pointer]
+  - alert [ref=f5e86]

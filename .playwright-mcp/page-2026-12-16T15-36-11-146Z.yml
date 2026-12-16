@@ -1,0 +1,105 @@
+- generic:
+  - generic [aria-hidden]:
+    - complementary:
+      - generic:
+        - heading [level=2]: InvenTrack
+        - navigation:
+          - link:
+            - /url: /
+            - text: Dashboard
+          - link:
+            - /url: /inventario
+            - text: Inventario
+          - link:
+            - /url: /categorias
+            - text: Categorías
+          - link:
+            - /url: /proveedores
+            - text: Proveedores
+          - link:
+            - /url: /movimientos
+            - text: Movimientos
+          - link:
+            - /url: /reportes
+            - text: Reportes
+          - link:
+            - /url: /configuracion
+            - text: Configuración
+      - generic:
+        - generic:
+          - generic:
+            - paragraph: Almacenero de Prueba
+            - paragraph: ALMACENERO
+        - generic:
+          - button: Cerrar sesión
+    - generic:
+      - banner
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=1]: Productos
+              - paragraph: Catálogo de productos del inventario.
+            - link:
+              - /url: /inventario/productos/nuevo
+              - text: Nuevo producto
+          - generic:
+            - table:
+              - rowgroup:
+                - row:
+                  - columnheader: Producto
+                  - columnheader: Categoría
+                  - columnheader: Proveedor
+                  - columnheader: Precio
+                  - columnheader: Stock actual
+                  - columnheader: Acciones
+              - rowgroup:
+                - row:
+                  - cell: Laptop ASUS Zenbook 14
+                  - cell: Electrónica
+                  - cell: Juan Pérez
+                  - cell: S/ 3,450.00
+                  - cell:
+                    - generic:
+                      - generic: 3 stock bajo
+                      - generic:
+                        - button
+                        - button
+                  - cell:
+                    - link:
+                      - /url: /inventario/productos/editar/3
+                    - button
+                - row:
+                  - cell: Taladro percutor 650W
+                  - cell: Herramientas
+                  - cell: Contacto de Prueba
+                  - cell: S/ 189.90
+                  - cell:
+                    - generic:
+                      - generic: 23 en stock
+                      - generic:
+                        - button
+                        - button
+                  - cell:
+                    - link:
+                      - /url: /inventario/productos/editar/2
+                    - button
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f10e113] [cursor=pointer]
+  - alert
+  - dialog "Aumentar stock" [ref=f10e119]:
+    - generic [ref=f10e120]:
+      - heading "Aumentar stock" [level=2] [ref=f10e121]
+      - paragraph [ref=f10e122]: Ajusta la cantidad de stock para «Laptop ASUS Zenbook 14».
+    - generic [ref=f10e123]:
+      - group [ref=f10e124]:
+        - generic [ref=f10e125]: Cantidad
+        - spinbutton "Cantidad" [active] [ref=f10e126]: "1"
+      - group [ref=f10e127]:
+        - generic [ref=f10e128]: Motivo
+        - textbox "Motivo" [ref=f10e129]:
+          - /placeholder: "Ej: Compra a proveedor, venta, merma..."
+    - generic [ref=f10e130]:
+      - button "Cancelar" [ref=f10e131]
+      - button "Confirmar" [ref=f10e132]
+    - button "Close" [ref=f10e133]
