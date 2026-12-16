@@ -5,20 +5,30 @@ import { auth } from "@/lib/autenticacion";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/componentes/ui/button";
 import TablaProductos from "@/componentes/productos/TablaProductos";
+import BarraBusqueda from "@/componentes/productos/BarraBusqueda";
 
 // auth() y la consulta a Prisma son dinámicas en cada request; con Cache
 // Components eso bloquea el prerenderizado. Se permite explícitamente en
 // vez de envolver la página en <Suspense>.
 export const instant = false;
 
-export default async function PaginaProductos() {
+type PropiedadesPaginaProductos = {
+  searchParams: Promise<{ query?: string }>;
+};
+
+export default async function PaginaProductos({ searchParams }: PropiedadesPaginaProductos) {
   await connection();
+
+  const { query: textoBuscado = "" } = await searchParams;
 
   const sesion = await auth();
   // Vendedor es de solo lectura de productos (ver proxy.ts); no puede crear.
   const esGestorDeInventario = sesion?.user?.rol === "ADMINISTRADOR" || sesion?.user?.rol === "ALMACENERO";
 
   const productos = await prisma.producto.findMany({
+    where: textoBuscado
+      ? { nombre: { contains: textoBuscado, mode: "insensitive" } }
+      : undefined,
     orderBy: { nombre: "asc" },
     include: { categoria: true, proveedor: true },
   });
@@ -50,7 +60,9 @@ export default async function PaginaProductos() {
         )}
       </div>
 
-      <TablaProductos productos={filas} puedeGestionar={esGestorDeInventario} />
+      <BarraBusqueda />
+
+      <TablaProductos productos={filas} puedeGestionar={esGestorDeInventario} textoBuscado={textoBuscado} />
     </div>
   );
 }

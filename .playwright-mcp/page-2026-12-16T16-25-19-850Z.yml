@@ -1,0 +1,198 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - heading "InvenTrack" [level=2] [ref=e5]
+        - navigation [ref=e6]:
+          - link "Inicio" [ref=e7] [cursor=pointer]:
+            - /url: /
+          - link "Inventario" [ref=e13] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=e24] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=e29] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=e35] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=e39] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=e42] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=e46]:
+        - generic [ref=e52]:
+          - paragraph [ref=e53]: Almacenero de Prueba
+          - paragraph [ref=e54]: ALMACENERO
+        - button "Cerrar sesión" [ref=e56]
+    - generic [ref=e60]:
+      - banner [ref=e61]
+      - main [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - generic [ref=e65]:
+              - heading "Productos" [level=1] [ref=e66]
+              - paragraph [ref=e67]: Catálogo de productos del inventario.
+            - link "Nuevo producto" [ref=e68] [cursor=pointer]:
+              - /url: /inventario/productos/nuevo
+          - textbox "Buscar producto por nombre..." [ref=e70]
+          - table [ref=e72]:
+            - rowgroup [ref=e73]:
+              - row [ref=e74]:
+                - columnheader "Producto" [ref=e75]
+                - columnheader "Categoría" [ref=e76]
+                - columnheader "Proveedor" [ref=e77]
+                - columnheader "Precio" [ref=e78]
+                - columnheader "Stock actual" [ref=e79]
+                - columnheader "Acciones" [ref=e80]
+            - rowgroup [ref=e81]:
+              - row [ref=e82]:
+                - cell "Cable HDMI 2m" [ref=e83]
+                - cell "Electrónica" [ref=e84]
+                - cell "Juan Pérez" [ref=e85]
+                - cell "S/ 25.00" [ref=e86]
+                - cell "5 stock bajo Aumentar stock Disminuir stock" [ref=e87]:
+                  - generic [ref=e88]:
+                    - generic [ref=e89]: 5 stock bajo
+                    - generic [ref=e90]:
+                      - button "Aumentar stock" [ref=e91]
+                      - button "Disminuir stock" [ref=e92]
+                - cell [ref=e93]:
+                  - link "Editar producto" [ref=e94] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/12
+                  - button "Eliminar producto" [ref=e95]
+              - row [ref=e96]:
+                - cell "Casco de seguridad industrial" [ref=e97]
+                - cell "Herramientas" [ref=e98]
+                - cell "Contacto de Prueba" [ref=e99]
+                - cell "S/ 35.00" [ref=e100]
+                - cell "12 en stock Aumentar stock Disminuir stock" [ref=e101]:
+                  - generic [ref=e102]:
+                    - generic [ref=e103]: 12 en stock
+                    - generic [ref=e104]:
+                      - button "Aumentar stock" [ref=e105]
+                      - button "Disminuir stock" [ref=e106]
+                - cell [ref=e107]:
+                  - link "Editar producto" [ref=e108] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/14
+                  - button "Eliminar producto" [ref=e109]
+              - row [ref=e110]:
+                - cell "Destornillador set 32 piezas" [ref=e111]
+                - cell "Herramientas" [ref=e112]
+                - cell "Contacto de Prueba" [ref=e113]
+                - cell "S/ 45.50" [ref=e114]
+                - cell "6 stock bajo Aumentar stock Disminuir stock" [ref=e115]:
+                  - generic [ref=e116]:
+                    - generic [ref=e117]: 6 stock bajo
+                    - generic [ref=e118]:
+                      - button "Aumentar stock" [ref=e119]
+                      - button "Disminuir stock" [ref=e120]
+                - cell [ref=e121]:
+                  - link "Editar producto" [ref=e122] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/13
+                  - button "Eliminar producto" [ref=e123]
+              - row [ref=e124]:
+                - cell "Impresora láser multifuncional" [ref=e125]
+                - cell "Electrónica" [ref=e126]
+                - cell "Juan Pérez" [ref=e127]
+                - cell "S/ 890.00" [ref=e128]
+                - cell "0 stock bajo Aumentar stock Disminuir stock" [ref=e129]:
+                  - generic [ref=e130]:
+                    - generic [ref=e131]: 0 stock bajo
+                    - generic [ref=e132]:
+                      - button "Aumentar stock" [ref=e133]
+                      - button "Disminuir stock" [ref=e134]
+                - cell [ref=e135]:
+                  - link "Editar producto" [ref=e136] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/7
+                  - button "Eliminar producto" [ref=e137]
+              - row [ref=e138]:
+                - cell "Laptop ASUS Zenbook 14" [ref=e139]
+                - cell "Electrónica" [ref=e140]
+                - cell "Juan Pérez" [ref=e141]
+                - cell "S/ 3,450.00" [ref=e142]
+                - cell "25 en stock Aumentar stock Disminuir stock" [ref=e143]:
+                  - generic [ref=e144]:
+                    - generic [ref=e145]: 25 en stock
+                    - generic [ref=e146]:
+                      - button "Aumentar stock" [ref=e147]
+                      - button "Disminuir stock" [ref=e148]
+                - cell [ref=e149]:
+                  - link "Editar producto" [ref=e150] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/3
+                  - button "Eliminar producto" [ref=e151]
+              - row [ref=e152]:
+                - cell "Monitor LED 24 pulgadas" [ref=e153]
+                - cell "Electrónica" [ref=e154]
+                - cell "Juan Pérez" [ref=e155]
+                - cell "S/ 650.00" [ref=e156]
+                - cell "1 stock bajo Aumentar stock Disminuir stock" [ref=e157]:
+                  - generic [ref=e158]:
+                    - generic [ref=e159]: 1 stock bajo
+                    - generic [ref=e160]:
+                      - button "Aumentar stock" [ref=e161]
+                      - button "Disminuir stock" [ref=e162]
+                - cell [ref=e163]:
+                  - link "Editar producto" [ref=e164] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/8
+                  - button "Eliminar producto" [ref=e165]
+              - row [ref=e166]:
+                - cell "Mouse inalámbrico Logitech" [ref=e167]
+                - cell "Electrónica" [ref=e168]
+                - cell "Juan Pérez" [ref=e169]
+                - cell "S/ 79.90" [ref=e170]
+                - cell "2 stock bajo Aumentar stock Disminuir stock" [ref=e171]:
+                  - generic [ref=e172]:
+                    - generic [ref=e173]: 2 stock bajo
+                    - generic [ref=e174]:
+                      - button "Aumentar stock" [ref=e175]
+                      - button "Disminuir stock" [ref=e176]
+                - cell [ref=e177]:
+                  - link "Editar producto" [ref=e178] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/9
+                  - button "Eliminar producto" [ref=e179]
+              - row [ref=e180]:
+                - cell "Sierra circular 1200W" [ref=e181]
+                - cell "Herramientas" [ref=e182]
+                - cell "Contacto de Prueba" [ref=e183]
+                - cell "S/ 320.00" [ref=e184]
+                - cell "3 stock bajo Aumentar stock Disminuir stock" [ref=e185]:
+                  - generic [ref=e186]:
+                    - generic [ref=e187]: 3 stock bajo
+                    - generic [ref=e188]:
+                      - button "Aumentar stock" [ref=e189]
+                      - button "Disminuir stock" [ref=e190]
+                - cell [ref=e191]:
+                  - link "Editar producto" [ref=e192] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/10
+                  - button "Eliminar producto" [ref=e193]
+              - row [ref=e194]:
+                - cell "Taladro percutor 650W" [ref=e195]
+                - cell "Herramientas" [ref=e196]
+                - cell "Contacto de Prueba" [ref=e197]
+                - cell "S/ 189.90" [ref=e198]
+                - cell "23 en stock Aumentar stock Disminuir stock" [ref=e199]:
+                  - generic [ref=e200]:
+                    - generic [ref=e201]: 23 en stock
+                    - generic [ref=e202]:
+                      - button "Aumentar stock" [ref=e203]
+                      - button "Disminuir stock" [ref=e204]
+                - cell [ref=e205]:
+                  - link "Editar producto" [ref=e206] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/2
+                  - button "Eliminar producto" [ref=e207]
+              - row [ref=e208]:
+                - cell "Teclado mecánico RGB" [ref=e209]
+                - cell "Electrónica" [ref=e210]
+                - cell "Juan Pérez" [ref=e211]
+                - cell "S/ 159.90" [ref=e212]
+                - cell "4 stock bajo Aumentar stock Disminuir stock" [ref=e213]:
+                  - generic [ref=e214]:
+                    - generic [ref=e215]: 4 stock bajo
+                    - generic [ref=e216]:
+                      - button "Aumentar stock" [ref=e217]
+                      - button "Disminuir stock" [ref=e218]
+                - cell [ref=e219]:
+                  - link "Editar producto" [ref=e220] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/11
+                  - button "Eliminar producto" [ref=e221]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e227] [cursor=pointer]

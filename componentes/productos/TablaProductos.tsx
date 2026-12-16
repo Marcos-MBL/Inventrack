@@ -31,9 +31,10 @@ type FilaProducto = {
 type PropiedadesTablaProductos = {
   productos: FilaProducto[];
   puedeGestionar: boolean;
+  textoBuscado?: string;
 };
 
-export default function TablaProductos({ productos, puedeGestionar }: PropiedadesTablaProductos) {
+export default function TablaProductos({ productos, puedeGestionar, textoBuscado }: PropiedadesTablaProductos) {
   const totalColumnas = puedeGestionar ? 6 : 5;
 
   return (
@@ -52,7 +53,9 @@ export default function TablaProductos({ productos, puedeGestionar }: Propiedade
         {productos.length === 0 ? (
           <TableRow>
             <TableCell colSpan={totalColumnas} className="text-center text-muted-foreground">
-              No hay productos registrados.
+              {textoBuscado
+                ? "No se encontraron productos con ese nombre."
+                : "No hay productos registrados."}
             </TableCell>
           </TableRow>
         ) : (

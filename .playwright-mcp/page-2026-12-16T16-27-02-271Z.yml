@@ -1,0 +1,65 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - heading "InvenTrack" [level=2] [ref=e5]
+        - navigation [ref=e6]:
+          - link "Inicio" [ref=e7] [cursor=pointer]:
+            - /url: /
+          - link "Inventario" [ref=e13] [cursor=pointer]:
+            - /url: /inventario
+          - link "Categorías" [ref=e24] [cursor=pointer]:
+            - /url: /categorias
+          - link "Proveedores" [ref=e29] [cursor=pointer]:
+            - /url: /proveedores
+          - link "Movimientos" [ref=e35] [cursor=pointer]:
+            - /url: /movimientos
+          - link "Reportes" [ref=e39] [cursor=pointer]:
+            - /url: /reportes
+          - link "Configuración" [ref=e42] [cursor=pointer]:
+            - /url: /configuracion
+      - generic [ref=e46]:
+        - generic [ref=e52]:
+          - paragraph [ref=e53]: Almacenero de Prueba
+          - paragraph [ref=e54]: ALMACENERO
+        - button "Cerrar sesión" [ref=e56]
+    - generic [ref=e60]:
+      - banner [ref=e61]
+      - main [ref=e62]:
+        - generic [ref=e232]:
+          - generic [ref=e233]:
+            - generic [ref=e234]:
+              - heading "Productos" [level=1] [ref=e235]
+              - paragraph [ref=e236]: Catálogo de productos del inventario.
+            - link "Nuevo producto" [ref=e237] [cursor=pointer]:
+              - /url: /inventario/productos/nuevo
+          - textbox "Buscar producto por nombre..." [active] [ref=e239]: laptop
+          - table [ref=e241]:
+            - rowgroup [ref=e242]:
+              - row [ref=e243]:
+                - columnheader "Producto" [ref=e244]
+                - columnheader "Categoría" [ref=e245]
+                - columnheader "Proveedor" [ref=e246]
+                - columnheader "Precio" [ref=e247]
+                - columnheader "Stock actual" [ref=e248]
+                - columnheader "Acciones" [ref=e249]
+            - rowgroup [ref=e250]:
+              - row [ref=e268]:
+                - cell "Laptop ASUS Zenbook 14" [ref=e269]
+                - cell "Electrónica" [ref=e270]
+                - cell "Juan Pérez" [ref=e271]
+                - cell "S/ 3,450.00" [ref=e272]
+                - cell "25 en stock Aumentar stock Disminuir stock" [ref=e273]:
+                  - generic [ref=e274]:
+                    - generic [ref=e275]: 25 en stock
+                    - generic [ref=e276]:
+                      - button "Aumentar stock" [ref=e277]
+                      - button "Disminuir stock" [ref=e278]
+                - cell [ref=e279]:
+                  - link "Editar producto" [ref=e280] [cursor=pointer]:
+                    - /url: /inventario/productos/editar/3
+                  - button "Eliminar producto" [ref=e281]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e227] [cursor=pointer]
+  - alert [ref=e231]: Productos
+  - generic [aria-hidden] [ref=e265]: Impresora láser multifuncional
