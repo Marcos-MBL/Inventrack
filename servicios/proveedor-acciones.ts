@@ -4,11 +4,16 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { esquemaProveedor, type DatosProveedor } from "@/lib/esquemas";
-import { esGestorDeInventarioAutenticado, MENSAJE_NO_AUTORIZADO } from "@/lib/autorizacion";
+import { verificarRol, MENSAJE_NO_AUTORIZADO } from "@/lib/autorizacion";
 
 export type ResultadoAccionProveedor = { exito: true } | { exito: false; error: string };
 
 export async function listarProveedores() {
+  // Al vivir en un archivo "use server", también es invocable por POST directo.
+  if (!(await verificarRol("ADMINISTRADOR", "ALMACENERO", "VENDEDOR"))) {
+    return [];
+  }
+
   return prisma.proveedor.findMany({
     orderBy: { nombreContacto: "asc" },
     include: { _count: { select: { productos: true } } },
@@ -16,7 +21,7 @@ export async function listarProveedores() {
 }
 
 export async function crearProveedor(valores: DatosProveedor): Promise<ResultadoAccionProveedor> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
@@ -35,7 +40,7 @@ export async function actualizarProveedor(
   id: number,
   valores: DatosProveedor,
 ): Promise<ResultadoAccionProveedor> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
@@ -61,7 +66,7 @@ export async function actualizarProveedor(
 }
 
 export async function eliminarProveedor(id: number): Promise<ResultadoAccionProveedor> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 

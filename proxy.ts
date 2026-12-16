@@ -6,8 +6,9 @@ import { auth } from "@/lib/autenticacion";
 // la configuración completa de Auth.js (con el adapter de Prisma) sin problema.
 
 const RUTAS_PROTEGIDAS = ["/inventario", "/configuracion", "/proveedores", "/reportes", "/movimientos"];
-// Administrador y Almacenero tienen acceso total; Vendedor es de solo lectura
-// de productos/ventas y no debe entrar a Reportes ni Configuración.
+// Vendedor es de solo lectura de productos/ventas y no debe entrar a Reportes
+// ni Configuración. Los permisos de escritura se validan en cada Server Action
+// con verificarRol() (lib/autorizacion.ts).
 const RUTAS_RESTRINGIDAS_PARA_VENDEDOR = ["/configuracion", "/reportes"];
 
 export const proxy = auth((peticion) => {

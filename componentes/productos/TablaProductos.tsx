@@ -30,12 +30,18 @@ type FilaProducto = {
 
 type PropiedadesTablaProductos = {
   productos: FilaProducto[];
-  puedeGestionar: boolean;
+  puedeAdministrar: boolean;
+  puedeAjustarStock: boolean;
   textoBuscado?: string;
 };
 
-export default function TablaProductos({ productos, puedeGestionar, textoBuscado }: PropiedadesTablaProductos) {
-  const totalColumnas = puedeGestionar ? 6 : 5;
+export default function TablaProductos({
+  productos,
+  puedeAdministrar,
+  puedeAjustarStock,
+  textoBuscado,
+}: PropiedadesTablaProductos) {
+  const totalColumnas = puedeAdministrar ? 6 : 5;
 
   return (
     <Table>
@@ -46,7 +52,7 @@ export default function TablaProductos({ productos, puedeGestionar, textoBuscado
           <TableHead>Proveedor</TableHead>
           <TableHead>Precio</TableHead>
           <TableHead>Stock actual</TableHead>
-          {puedeGestionar && <TableHead className="text-right">Acciones</TableHead>}
+          {puedeAdministrar && <TableHead className="text-right">Acciones</TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -73,12 +79,12 @@ export default function TablaProductos({ productos, puedeGestionar, textoBuscado
                     <Badge variant={stockSuficiente ? "exito" : "peligro"}>
                       {producto.stockActual} {stockSuficiente ? "en stock" : "stock bajo"}
                     </Badge>
-                    {puedeGestionar && (
+                    {puedeAjustarStock && (
                       <AjusteStock productoId={producto.id} nombre={producto.nombre} />
                     )}
                   </div>
                 </TableCell>
-                {puedeGestionar && (
+                {puedeAdministrar && (
                   <TableCell className="flex justify-end gap-1">
                     <Button asChild variant="ghost" size="icon-sm" aria-label="Editar producto">
                       <Link href={`/inventario/productos/editar/${producto.id}`}>

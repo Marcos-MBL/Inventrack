@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Plus } from "lucide-react";
-import { auth } from "@/lib/autenticacion";
+import { verificarRol } from "@/lib/autorizacion";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/componentes/ui/button";
 import TablaProductos from "@/componentes/productos/TablaProductos";
@@ -22,9 +22,8 @@ export default async function PaginaProductos({ searchParams }: PropiedadesPagin
 
   const { query: textoBuscado = "" } = await searchParams;
 
-  const sesion = await auth();
-  // Vendedor es de solo lectura de productos (ver proxy.ts); no puede crear.
-  const esGestorDeInventario = sesion?.user?.rol === "ADMINISTRADOR" || sesion?.user?.rol === "ALMACENERO";
+  const puedeAdministrar = Boolean(await verificarRol("ADMINISTRADOR"));
+  const puedeAjustarStock = Boolean(await verificarRol("ADMINISTRADOR", "ALMACENERO"));
 
   const productos = await prisma.producto.findMany({
     where: textoBuscado
@@ -52,7 +51,7 @@ export default async function PaginaProductos({ searchParams }: PropiedadesPagin
           <h1 className="text-2xl font-semibold text-slate-100">Productos</h1>
           <p className="mt-2 text-slate-400">Catálogo de productos del inventario.</p>
         </div>
-        {esGestorDeInventario && (
+        {puedeAdministrar && (
           <Button asChild>
             <Link href="/inventario/productos/nuevo">
               <Plus />
@@ -67,7 +66,12 @@ export default async function PaginaProductos({ searchParams }: PropiedadesPagin
         <BotonExportar productos={filas} />
       </div>
 
-      <TablaProductos productos={filas} puedeGestionar={esGestorDeInventario} textoBuscado={textoBuscado} />
+      <TablaProductos
+        productos={filas}
+        puedeAdministrar={puedeAdministrar}
+        puedeAjustarStock={puedeAjustarStock}
+        textoBuscado={textoBuscado}
+      />
     </div>
   );
 }

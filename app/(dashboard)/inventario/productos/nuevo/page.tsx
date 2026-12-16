@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { auth } from "@/lib/autenticacion";
+import { verificarRol } from "@/lib/autorizacion";
 import { prisma } from "@/lib/prisma";
 import FormularioProducto from "@/componentes/productos/FormularioProducto";
 
@@ -12,9 +12,8 @@ export const instant = false;
 export default async function PaginaNuevoProducto() {
   await connection();
 
-  const sesion = await auth();
-  // Vendedor es de solo lectura de productos (ver proxy.ts); no puede crear.
-  if (sesion?.user?.rol === "VENDEDOR") {
+  // Solo el Administrador puede crear productos.
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     redirect("/inventario/productos");
   }
 

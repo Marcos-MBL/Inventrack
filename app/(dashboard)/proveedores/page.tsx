@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { auth } from "@/lib/autenticacion";
+import { verificarRol } from "@/lib/autorizacion";
 import { listarProveedores } from "@/servicios/proveedor-acciones";
 import FormularioProveedor from "@/componentes/proveedores/FormularioProveedor";
 import TablaProveedores from "@/componentes/proveedores/TablaProveedores";
@@ -12,8 +12,7 @@ export const instant = false;
 export default async function PaginaProveedores() {
   await connection();
 
-  const sesion = await auth();
-  const puedeGestionar = sesion?.user?.rol === "ADMINISTRADOR" || sesion?.user?.rol === "ALMACENERO";
+  const puedeGestionar = Boolean(await verificarRol("ADMINISTRADOR"));
 
   const proveedores = await listarProveedores();
 

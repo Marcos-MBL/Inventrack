@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
-import { auth } from "@/lib/autenticacion";
+import { verificarRol } from "@/lib/autorizacion";
 import { prisma } from "@/lib/prisma";
 import FormularioProducto from "@/componentes/productos/FormularioProducto";
 
@@ -16,9 +16,8 @@ type PropiedadesPaginaEditarProducto = {
 export default async function PaginaEditarProducto({ params }: PropiedadesPaginaEditarProducto) {
   await connection();
 
-  const sesion = await auth();
-  // Vendedor es de solo lectura de productos (ver proxy.ts); no puede editar.
-  if (sesion?.user?.rol === "VENDEDOR") {
+  // Solo el Administrador puede editar productos.
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     redirect("/inventario/productos");
   }
 

@@ -4,14 +4,13 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
-import { auth } from "@/lib/autenticacion";
 import { esquemaProducto, type DatosProducto } from "@/lib/esquemas";
-import { esGestorDeInventarioAutenticado, MENSAJE_NO_AUTORIZADO } from "@/lib/autorizacion";
+import { verificarRol, MENSAJE_NO_AUTORIZADO } from "@/lib/autorizacion";
 
 export type ResultadoAccionProducto = { exito: true } | { exito: false; error: string };
 
 export async function crearProducto(valores: DatosProducto): Promise<ResultadoAccionProducto> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
@@ -49,7 +48,7 @@ export async function actualizarProducto(
   id: number,
   valores: DatosProducto,
 ): Promise<ResultadoAccionProducto> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
@@ -97,15 +96,11 @@ export async function ajustarStock(
   cantidad: number,
   motivo: string,
 ): Promise<ResultadoAccionProducto> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  const usuario = await verificarRol("ADMINISTRADOR", "ALMACENERO");
+  if (!usuario) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
-
-  const sesion = await auth();
-  const usuarioId = sesion?.user?.id;
-  if (!usuarioId) {
-    return { exito: false, error: MENSAJE_NO_AUTORIZADO };
-  }
+  const usuarioId = usuario.id;
 
   if (!Number.isInteger(cantidad) || cantidad === 0) {
     return { exito: false, error: "La cantidad debe ser un número entero distinto de 0." };
@@ -164,7 +159,7 @@ export async function ajustarStock(
 }
 
 export async function eliminarProducto(id: number): Promise<ResultadoAccionProducto> {
-  if (!(await esGestorDeInventarioAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 

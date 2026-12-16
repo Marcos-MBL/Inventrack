@@ -1,10 +1,10 @@
 import { connection } from "next/server";
-import { auth } from "@/lib/autenticacion";
+import { verificarRol } from "@/lib/autorizacion";
 import { prisma } from "@/lib/prisma";
 import FormularioCategoria from "@/componentes/categorias/FormularioCategoria";
 import TablaCategorias from "@/componentes/categorias/TablaCategorias";
 
-// auth() y la consulta a Prisma son dinámicas en cada request; con Cache
+// verificarRol() y la consulta a Prisma son dinámicas en cada request; con Cache
 // Components eso bloquea el prerenderizado. Se permite explícitamente en
 // vez de envolver la página en <Suspense>.
 export const instant = false;
@@ -12,8 +12,7 @@ export const instant = false;
 export default async function PaginaCategorias() {
   await connection();
 
-  const sesion = await auth();
-  const esAdministrador = sesion?.user?.rol === "ADMINISTRADOR";
+  const esAdministrador = Boolean(await verificarRol("ADMINISTRADOR"));
 
   const categorias = await prisma.categoria.findMany({
     orderBy: { nombre: "asc" },

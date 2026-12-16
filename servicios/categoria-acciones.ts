@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { esquemaCategoria, type DatosCategoria } from "@/lib/esquemas";
-import { esAdministradorAutenticado, MENSAJE_NO_AUTORIZADO } from "@/lib/autorizacion";
+import { verificarRol, MENSAJE_NO_AUTORIZADO } from "@/lib/autorizacion";
 
 export type ResultadoAccionCategoria = { exito: true } | { exito: false; error: string };
 
 export async function crearCategoria(valores: DatosCategoria): Promise<ResultadoAccionCategoria> {
-  if (!(await esAdministradorAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
@@ -35,7 +35,7 @@ export async function actualizarCategoria(
   id: number,
   valores: DatosCategoria,
 ): Promise<ResultadoAccionCategoria> {
-  if (!(await esAdministradorAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
@@ -66,7 +66,7 @@ export async function actualizarCategoria(
 }
 
 export async function eliminarCategoria(id: number): Promise<ResultadoAccionCategoria> {
-  if (!(await esAdministradorAutenticado())) {
+  if (!(await verificarRol("ADMINISTRADOR"))) {
     return { exito: false, error: MENSAJE_NO_AUTORIZADO };
   }
 
